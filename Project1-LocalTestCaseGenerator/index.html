@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLAST - Test Case Generator</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Markdown Parser -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Prism Syntax Highlighting -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+</head>
+
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="ph-fill ph-rocket-launch"></i>
+        <span>BLAST</span>
+      </div>
+
+      <div class="model-selector">
+        <label style="display:block; margin-bottom:0.5rem; font-size:0.875rem; color:var(--text-secondary);">Active
+          Model</label>
+        <div class="model-status">
+          <div id="statusIndicator" class="status-indicator"></div>
+          <span id="modelName">Connecting...</span>
+        </div>
+      </div>
+
+      <div style="flex:1;"></div>
+
+      <div style="font-size:0.75rem; color:var(--text-secondary); line-height:1.5;">
+        <p><strong>System:</strong> Local Ollama</p>
+        <p><strong>Protocol:</strong> B.L.A.S.T.</p>
+        <p><strong>Version:</strong> 0.1.0-vanilla</p>
+      </div>
+    </aside>
+
+    <!-- Chat Area -->
+    <main class="chat-container">
+      <div class="messages-area" id="messagesArea">
+        <!-- Messages will be injected here -->
+        <div class="message assistant">
+          <div class="message-label">System</div>
+          <div class="message-content">
+            <p>Welcome, Pilot. I am the <strong>B.L.A.S.T.</strong> Test Generator.</p>
+            <p>Paste a <strong>PRD</strong>, <strong>Code Snippet</strong>, or a <strong>URL</strong> (e.g. "Generate
+              tests for login page at example.com"), and I will create the test strategy.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-wrapper">
+          <textarea id="userInput" placeholder="Paste Code, PRD text, or Type a URL..." rows="1"></textarea>
+          <button id="sendBtn" class="send-btn">
+            <i class="ph-bold ph-paper-plane-right"></i>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>
